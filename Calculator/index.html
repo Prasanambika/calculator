@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODSOFT Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="particles" id="particles"></div>
+    <div class="scanner"></div>
+
+    <div class="wrapper">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <div class="calculator">
+
+            <div class="brand">
+                <div class="brand-name">CODSOFT</div>
+                <div class="brand-sub">Quantum Calculator · v3.0</div>
+                <div class="brand-line"></div>
+            </div>
+
+            <div class="status-bar">
+                <div style="display:flex;align-items:center;gap:6px">
+                    <div class="status-dot"></div>
+                    <span class="status-text">ONLINE</span>
+                </div>
+                <span class="status-text" id="mode-display">STANDARD MODE</span>
+                <div class="status-right">
+                    <span class="status-text">SYS</span>
+                    <div class="status-dot2"></div>
+                </div>
+            </div>
+
+            <div class="display">
+                <div class="display-label">// OUTPUT TERMINAL</div>
+                <div class="expression" id="expression"></div>
+                <div class="result" id="result">0</div>
+            </div>
+
+            <div class="buttons">
+                <!-- Row 1 -->
+                <button class="btn-clear" onclick="clearAll()">AC</button>
+                <button class="btn-clear" onclick="toggleSign()">+/-</button>
+                <button class="btn-pct" onclick="percent()">%</button>
+                <button class="btn-op" onclick="inputOp('/')">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn-num" onclick="inputNum('7')">7</button>
+                <button class="btn-num" onclick="inputNum('8')">8</button>
+                <button class="btn-num" onclick="inputNum('9')">9</button>
+                <button class="btn-op" onclick="inputOp('*')">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn-num" onclick="inputNum('4')">4</button>
+                <button class="btn-num" onclick="inputNum('5')">5</button>
+                <button class="btn-num" onclick="inputNum('6')">6</button>
+                <button class="btn-op" onclick="inputOp('-')">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn-num" onclick="inputNum('1')">1</button>
+                <button class="btn-num" onclick="inputNum('2')">2</button>
+                <button class="btn-num" onclick="inputNum('3')">3</button>
+                <button class="btn-op" onclick="inputOp('+')">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn-num btn-zero" onclick="inputNum('0')">0</button>
+                <button class="btn-num" onclick="inputDot()">.</button>
+                <button class="btn-eq" onclick="calculate()">EXEC</button>
+
+                <!-- Cat logo below + button -->
+                <div class="cat-cell">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="7,18 4,6 14,13" fill="#5a6472" stroke="#8090a0" stroke-width="1" />
+                        <polygon points="33,18 36,6 26,13" fill="#5a6472" stroke="#8090a0" stroke-width="1" />
+                        <polygon points="8,17 6,9 13,14" fill="#9aaabb" opacity="0.6" />
+                        <polygon points="32,17 34,9 27,14" fill="#9aaabb" opacity="0.6" />
+                        <ellipse cx="20" cy="22" rx="14" ry="12" fill="#4e5a66" stroke="#8090a0" stroke-width="1" />
+                        <ellipse cx="14" cy="20" rx="3" ry="3.5" fill="#111418" />
+                        <ellipse cx="26" cy="20" rx="3" ry="3.5" fill="#111418" />
+                        <circle cx="13" cy="19" r="1" fill="rgba(255,255,255,0.5)" />
+                        <circle cx="25" cy="19" r="1" fill="rgba(255,255,255,0.5)" />
+                        <polygon points="20,24 18.5,26 21.5,26" fill="#c090a0" />
+                        <path d="M18.5,26 Q20,28 21.5,26" stroke="#c090a0" stroke-width="0.8" fill="none" />
+                        <line x1="6" y1="24" x2="16" y2="25" stroke="#8090a0" stroke-width="0.7" opacity="0.7" />
+                        <line x1="6" y1="26.5" x2="16" y2="26.5" stroke="#8090a0" stroke-width="0.7" opacity="0.7" />
+                        <line x1="34" y1="24" x2="24" y2="25" stroke="#8090a0" stroke-width="0.7" opacity="0.7" />
+                        <line x1="34" y1="26.5" x2="24" y2="26.5" stroke="#8090a0" stroke-width="0.7" opacity="0.7" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer">
+                <span class="footer-text">CODSOFT · CALC ENGINE</span>
+                <div class="footer-dots">
+                    <div class="footer-dot"></div>
+                    <div class="footer-dot"></div>
+                    <div class="footer-dot"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
